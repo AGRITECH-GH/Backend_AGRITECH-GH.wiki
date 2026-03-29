@@ -1,5 +1,12 @@
 # AgriTech GH — Backend API Documentation
-run "npm run seed" and "npm run dev"
+Clone the repo
+Run npm install
+Create a .env file (you share the values privately)
+Create a local PostgreSQL database
+Run npx prisma migrate dev
+Run npx prisma generate
+Run npm run seed — creates admin account and categories automatically
+Run npm run dev
 
 Base URL (Development): `http://localhost:8000`  
 Base URL (Production): `https://api.agritechgh.me`
