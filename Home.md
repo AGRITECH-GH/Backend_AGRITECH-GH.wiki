@@ -1,4 +1,5 @@
 # AgriTech GH — Backend API Documentation
+run "npm run seed" and "npm run dev"
 
 Base URL (Development): `http://localhost:8000`  
 Base URL (Production): `https://api.agritechgh.me`
