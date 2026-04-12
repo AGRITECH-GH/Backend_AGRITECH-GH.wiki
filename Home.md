@@ -233,6 +233,46 @@ Protected. For logged-in users who know their current password.
 ```
 
 ---
+### Google OAuth
+`GET /api/auth/google`  
+Public. Redirects user to Google login page.
+
+> Frontend should redirect the user to `https://api.agritechgh.me/api/auth/google` — do not call this as an API request, just redirect the browser to this URL.
+
+---
+
+### Google OAuth Callback
+`GET /api/auth/google/callback`  
+Public. Handled automatically by Google — do not call this directly.
+
+---
+
+### Exchange Google Code
+`POST /api/auth/google/exchange`  
+Public. Called after user is redirected to `/auth/google/success?code=abc123`.
+
+**Body:**
+```json
+{
+  "code": "abc123..."
+}
+```
+
+**Response `200`:**
+```json
+{
+  "accessToken": "eyJ..."
+}
+```
+
+> **Google OAuth flow:**
+> 1. Redirect browser to `GET /api/auth/google`
+> 2. User logs in with Google
+> 3. Backend redirects to `https://agritechgh.me/auth/google/success?code=abc123`
+> 4. Frontend reads `code` from URL query params
+> 5. Frontend calls `POST /api/auth/google/exchange` with the code
+> 6. Backend returns `accessToken` and sets refresh token cookie
+> 7. Store `accessToken` and redirect to dashboard
 
 ### Edit Profile
 `PUT /api/auth/edit-profile`  
